@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-app: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --border-subtle: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+  }
+
+  .dark {
+    --bg-app: #090d16;
+    --bg-surface: #111827;
+    --bg-subtle: #1e293b;
+    --border-subtle: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+  }
+
+  :root,
+  [data-accent="indigo"] {
+    --accent-bg: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="slate"] {
+    --accent-bg: #0f172a;
+    --accent-hover: #1e293b;
+    --accent-fg: #ffffff;
+  }
+
+  .dark[data-accent="slate"] {
+    --accent-bg: #f1f5f9;
+    --accent-hover: #e2e8f0;
+    --accent-fg: #0f172a;
+  }
+
+  [data-accent="blue"] {
+    --accent-bg: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="emerald"] {
+    --accent-bg: #059669;
+    --accent-hover: #047857;
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="teal"] {
+    --accent-bg: #0d9488;
+    --accent-hover: #0f766e;
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="violet"] {
+    --accent-bg: #7c3aed;
+    --accent-hover: #6d28d9;
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="amber"] {
+    --accent-bg: #d97706;
+    --accent-hover: #b45309;
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="rose"] {
+    --accent-bg: #e11d48;
+    --accent-hover: #be123c;
+    --accent-fg: #ffffff;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-accent {
+  background-color: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+.btn-accent {
+  background-color: var(--accent-bg);
+  color: var(--accent-fg);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  aside,
+  header {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+}
